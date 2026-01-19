@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LESEN - INSELN - TELC B2 Prüfungsvorbereitung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: #1a5fb4;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        h2 {
+            font-size: 1.3rem;
+            color: #1a5fb4;
+            margin: 20px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1a5fb4;
+        }
+        
+        h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #1a5fb4;
+        }
+        
+        .instructions {
+            background-color: #e7f0ff;
+            border-left: 4px solid #1a5fb4;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .test-info {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+        
+        .text-display {
+            background-color: white;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .title-btn {
+            background-color: white;
+            border: 2px solid #1a5fb4;
+            color: #1a5fb4;
+            padding: 14px 12px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .title-btn.selected {
+            background-color: #1a5fb4;
+            color: white;
+        }
+        
+        .option-btn {
+            background-color: white;
+            border: 2px solid #1a5fb4;
+            color: #1a5fb4;
+            padding: 12px 12px 12px 45px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .option-btn::before {
+            content: attr(data-option);
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #1a5fb4;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .option-btn.selected {
+            background-color: #1a5fb4;
+            color: white;
+        }
+        
+        .option-btn.selected::before {
+            background-color: white;
+            color: #1a5fb4;
+        }
+        
+        .action-btn {
+            background-color: #1a5fb4;
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .nav-btn {
+            background-color: #4a8ae8;
+            margin-top: 15px;
+        }
+        
+        .back-btn {
+            background-color: #6c757d;
+            margin-top: 10px;
+        }
+        
+        .score-display {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a5fb4;
+            margin: 10px 0;
+        }
+        
+        .correct {
+            color: #2e7d32;
+            background-color: #e8f5e9;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        .incorrect {
+            color: #c62828;
+            background-color: #ffebee;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .television-program {
+            background-color: white;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+        
+        .program-title {
+            font-weight: bold;
+            color: #1a5fb4;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .program-time {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .program-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .answer-drop-zone {
+            background-color: #f8f9fa;
+            border: 2px dashed #1a5fb4;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .answer-drop-zone span {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .dropped-item {
+            background-color: #1a5fb4;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .wish-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .wish-item.selected {
+            background-color: #e7f0ff;
+            border-color: #1a5fb4;
+        }
+        
+        .wish-item.with-x {
+            opacity: 0.6;
+        }
+        
+        .wish-number {
+            background-color: #1a5fb4;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .wish-text {
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+        
+        .no-match-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .no-match-circle.selected {
+            border-color: #c62828;
+            background-color: #ffebee;
+        }
+        
+        .no-match-circle.selected::after {
+            content: "✕";
+            color: #c62828;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* New styles for Sprachbausteine */
+        .letter-text {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            line-height: 1.8;
+        }
+        
+        .gap {
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+            border-bottom: 2px solid #1a5fb4;
+            margin: 0 5px;
+            padding: 2px 5px;
+            font-weight: bold;
+            color: #1a5fb4;
+        }
+        
+        .gap.correct {
+            border-bottom: 2px solid #2e7d32;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .gap.incorrect {
+            border-bottom: 2px solid #c62828;
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .gap-options {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .gap-btn {
+            background-color: white;
+            border: 2px solid #1a5fb4;
+            color: #1a5fb4;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .gap-btn.selected {
+            background-color: #1a5fb4;
+            color: white;
+        }
+        
+        .gap-btn.correct-answer {
+            background-color: #2e7d32;
+            color: white;
+            border-color: #2e7d32;
+        }
+        
+        .gap-btn.wrong-answer {
+            background-color: #c62828;
+            color: white;
+            border-color: #c62828;
+        }
+        
+        /* Styles for Sprachbausteine 2 */
+        .word-options-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .word-option-btn {
+            background-color: white;
+            border: 2px solid #1a5fb4;
+            color: #1a5fb4;
+            padding: 12px 8px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .word-option-btn.used {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        .word-option-btn.selected {
+            background-color: #1a5fb4;
+            color: white;
+        }
+        
+        .current-question {
+            background-color: #e7f0ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .main-menu-btn {
+            background-color: #2e7d32;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- PART 1 -->
+    <section id="part1">
+        <header>
+            <h1>LESEN – INSELN – TEIL 1</h1>
+            <p>Zuordnungsaufgabe – Test</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Aufgabe:</strong> Ordnen Sie jedem Text (1-5) den passenden Titel (a-j) zu.</p>
+            <p><strong>Hinweis:</strong> Jeder Titel kann nur einmal verwendet werden.</p>
+        </div>
+        
+        <div class="test-info">
+            <p>Es gibt 5 Texte und 10 Titel. Sie arbeiten Text für Text.</p>
+            <div class="progress" id="progress1">Text 1 von 5</div>
+        </div>
+        
+        <div class="text-display" id="text-display"></div>
+        
+        <h3>Titel zur Auswahl:</h3>
+        <div class="options-container" id="titles-container"></div>
+        
+        <button class="action-btn" id="next-text-btn" disabled>NÄCHSTER TEXT</button>
+        
+        <div id="evaluation-part1" class="hidden">
+            <div class="score-display">
+                <h2>Ergebnis - Teil 1</h2>
+                <div class="score-value" id="score1">0</div>
+                <div class="score-max">/ 25 Punkte</div>
+            </div>
+            
+            <div class="feedback" id="feedback-part1"></div>
+            
+            <div class="buttons-container">
+                <button class="action-btn back-btn" id="back-to-test1-btn">ZURÜCK ZUM TEST</button>
+                <button class="action-btn nav-btn" id="to-part2-btn">ZU TEIL 2</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PART 2 -->
+    <section id="part2" class="hidden">
+        <header>
+            <h1>LESEN – TEIL 2</h1>
+            <p>Krista, der tierische Star</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Aufgabe:</strong> Lesen Sie den Text und wählen Sie die richtige Antwort (A, B oder C) für jede Frage.</p>
+        </div>
+        
+        <div class="text-display">
+            <div class="text-content" id="krista-text"></div>
+        </div>
+        
+        <div id="questions-container"></div>
+        
+        <div class="buttons-container">
+            <button class="action-btn back-btn" id="back-to-part1-btn">ZURÜCK ZU TEIL 1</button>
+            <button class="action-btn" id="evaluate-part2-btn">TEST AUSWERTEN</button>
+        </div>
+        
+        <div id="evaluation-part2" class="hidden">
+            <div class="score-display">
+                <h2>Ergebnis - Teil 2</h2>
+                <div class="score-value" id="score2">0</div>
+                <div class="score-max">/ 25 Punkte</div>
+            </div>
+            
+            <div class="feedback" id="feedback-part2"></div>
+            
+            <div class="buttons-container">
+                <button class="action-btn back-btn" id="back-to-test2-btn">ZURÜCK ZUM TEST</button>
+                <button class="action-btn nav-btn" id="to-part3-btn">ZU TEIL 3</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PART 3 -->
+    <section id="part3" class="hidden">
+        <header>
+            <h1>LESEN – TEIL 3</h1>
+            <p>Fernsehprogramm - Zuordnungsaufgabe</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Aufgabe:</strong> Ordnen Sie den Wünschen (11-20) die passenden Fernsehsendungen (A-L) zu.</p>
+            <p><strong>Hinweis:</strong> Nicht alle Wünsche haben eine passende Sendung. Markieren Sie diese mit dem X-Kreis.</p>
+        </div>
+        
+        <div class="test-info">
+            <p>Es gibt 12 Fernsehsendungen und 10 Wünsche.</p>
+        </div>
+        
+        <div id="programs-container"></div>
+        
+        <h3>Wünsche zur Auswahl:</h3>
+        <div id="wishes-container"></div>
+        
+        <div class="buttons-container">
+            <button class="action-btn back-btn" id="back-to-part2-btn">ZURÜCK ZU TEIL 2</button>
+            <button class="action-btn" id="evaluate-part3-btn">TEST AUSWERTEN</button>
+        </div>
+        
+        <div id="evaluation-part3" class="hidden">
+            <div class="score-display">
+                <h2>Ergebnis - Teil 3</h2>
+                <div class="score-value" id="score3">0</div>
+                <div class="score-max">/ 25 Punkte</div>
+            </div>
+            
+            <div class="feedback" id="feedback-part3"></div>
+            
+            <div class="buttons-container">
+                <button class="action-btn back-btn" id="back-to-test3-btn">ZURÜCK ZUM TEST</button>
+                <button class="action-btn nav-btn" id="to-sprachbausteine1-btn">ZU SPRACHBAUSTEINE 1</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPRACHBAUSTEINE 1 -->
+    <section id="sprachbausteine1" class="hidden">
+        <header>
+            <h1>SPRACHBAUSTEINE – TEIL 1</h1>
+            <p>Ferdinand/Phillip/Christopher</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Aufgabe:</strong> Wählen Sie die richtige Lösung (A, B oder C) für jede Lücke im Text.</p>
+        </div>
+        
+        <div class="letter-text" id="letter-text">
+            <!-- Text with gaps will be inserted here by JavaScript -->
+        </div>
+        
+        <div id="gap-questions-container"></div>
+        
+        <div class="buttons-container">
+            <button class="action-btn back-btn" id="back-to-part3-btn">ZURÜCK ZU TEIL 3</button>
+            <button class="action-btn" id="evaluate-sprachbausteine1-btn">TEST AUSWERTEN</button>
+        </div>
+        
+        <div id="evaluation-sprachbausteine1" class="hidden">
+            <div class="score-display">
+                <h2>Ergebnis - Sprachbausteine 1</h2>
+                <div class="score-value" id="score-sprachbausteine1">0</div>
+                <div class="score-max">/ 15 Punkte</div>
+            </div>
+            
+            <div class="feedback" id="feedback-sprachbausteine1"></div>
+            
+            <div class="buttons-container">
+                <button class="action-btn back-btn" id="back-to-sprachbausteine1-test-btn">ZURÜCK ZUM TEST</button>
+                <button class="action-btn nav-btn" id="to-sprachbausteine2-btn">ZU SPRACHBAUSTEINE 2</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPRACHBAUSTEINE 2 -->
+    <section id="sprachbausteine2" class="hidden">
+        <header>
+            <h1>SPRACHBAUSTEINE – TEIL 2</h1>
+            <p>Das Fahrrad: ernsthafte Konkurrenz fürs Auto?</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Aufgabe:</strong> Wählen Sie für jede Lücke (1-10) das richtige Wort aus der Liste.</p>
+            <p><strong>Hinweis:</strong> Klicken Sie zuerst auf eine Lücke, dann auf das passende Wort.</p>
+        </div>
+        
+        <div class="letter-text" id="fahrrad-text">
+            <!-- Text with gaps will be inserted here by JavaScript -->
+        </div>
+        
+        <div class="current-question" id="current-question-info">
+            Wählen Sie zuerst eine Lücke (1-10) im Text
+        </div>
+        
+        <h3>Wörter zur Auswahl:</h3>
+        <div class="word-options-container" id="word-options-container">
+            <!-- Word options will be inserted here by JavaScript -->
+        </div>
+        
+        <div class="buttons-container">
+            <button class="action-btn back-btn" id="back-to-sprachbausteine1-btn">ZURÜCK ZU SPRACHBAUSTEINE 1</button>
+            <button class="action-btn" id="evaluate-sprachbausteine2-btn">TEST AUSWERTEN</button>
+        </div>
+        
+        <div id="evaluation-sprachbausteine2" class="hidden">
+            <div class="score-display">
+                <h2>Ergebnis - Sprachbausteine 2</h2>
+                <div class="score-value" id="score-sprachbausteine2">0</div>
+                <div class="score-max">/ 15 Punkte</div>
+            </div>
+            
+            <div class="feedback" id="feedback-sprachbausteine2"></div>
+            
+            <div class="buttons-container">
+                <button class="action-btn back-btn" id="back-to-sprachbausteine2-test-btn">ZURÜCK ZUM TEST</button>
+                <button class="action-btn main-menu-btn" id="to-main-menu-btn">ZURÜCK ZUR HAUPTMENÜ</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // البيانات الأساسية
+        const texts = [
+            {
+                id: 1,
+                content: "Die Shengsi-Inseln liegen im Ostchinesischen Meer. Nicht einmal 20 der rund 400 Inseln sind bewohnt, und manche, auf denen einst Menschen lebten, wurden wieder verlassen. Ein altes Dorf auf der nun unbewohnten Insel Shengsan ist zu einer Sehenswürdigkeit geworden. Die Einwohner haben das ehemalige Fischerdorf auf der viereinhalb Quadratkilometer großen Insel längst verlassen. Sie sind aus wirtschaftlichen Gründen auf das Festland gezogen. Dort ist es für sie leichter, ihren Fischfang zu verarbeiten und zu verkaufen. Das Dorf aber, das sie zurückgelassen haben, ist in kürzester Zeit von der Natur zurückerobert worden. Farne und Gräser überwuchern Häuser und Wege. Die Grenzen zwischen den von Menschenhand geschaffenen Gebäuden und dem umgebenden Urwald verschwinden: Mauerwerk, von wildem Wein überwuchert; Grün, so weit das Auge reicht. An diesem Ort lebt keine Menschenseele mehr."
+            },
+            {
+                id: 2,
+                content: "Der Reiseveranstalter TOURIMARS hat kürzlich eine Befragung durchgeführt. Er wollte wissen, welche Inseln in Europa unter Reisenden besonders populär sind. Nach dieser Umfrage führt die griechische Insel Santorin die Liste an. Auf Platz zwei steht Madeira, die grüne Insel im Atlantik. Mit Kreta und Zakynthos schaffen es an dritter und vierter Stelle noch zwei weitere griechische Inseln in die Liste - übrigens wird die Attraktivität griechischer Inseln auch in anderen Umfragen bestätigt. Platz fünf nimmt die Badeinsel Fuerteventura ein. Rang sechs kommt der britischen Kanalinsel Jersey zu. Mallorca folgt auf Platz sieben, gefolgt von der italienischen Insel Capri und der Kanareninsel Teneriffa. Gerade noch in die Top Ten schaffte it auch die französische Mittelmeerinsel Korsika, die sowohl für Wanderer als auch für Badeurlauber interessant ist. Für die Umfrage waren Erfahrungsberichte von Urlaubern über einen Zeitraum von 12 Monaten ausgewertet worden. Sie bewerteten dabei die Hotels, Restaurants und Sehenswürdigkeiten der besuchten Insel."
+            },
+            {
+                id: 3,
+                content: "Das ostfriesische Memmert ist für seltene Vögel reserviert. Auf der Düneninsel, die vor ein paar Jahrhunderten aus der Nordsee auftaucht ist, leben Zigtausende von Vögeln. Nur der Inselvogt lebt zeitweise dort. Von Anfang März bis Ende Oktober ist der Forscher das einzige menschliche Wesen auf der kleinen Vogelschutzinsel im Wattenmeer. Im Auftrag des Landes Niedersachsen ist der Inselvogt zuständig für den Schutz von Natur und Vögeln auf Memmert. Von Mai bis Ende Juli ist Brutzeit auf der Insel. 100.000 Tiere, Vertreter von 60 verschiedenen Vogelarten, kommen Jahr für Jahr zum Brüten nach Memmert. Während dieser Zeit besteht ein absolutes Betretungsverbot - ausgenommen für Personen, die in Seenot geraten sind oder eine schriftliche Genehmigung haben. Ab August, dem Ende der Brutzeit, haben auch Urlauber für kurze Zeit die Chance auf einen Besuch, aber ausschließlich im Rahmen einer geführten Expedition. Nur mit einem Experten dürfen sie die Düneninsel im Wattenmeer erkunden."
+            },
+            {
+                id: 4,
+                content: "Die südamerikanischen Galapagosinseln locken nicht mit weißen Sandstränden und Palmen. Dennoch sind sie das Ziel so mancher Reisesehnsüchte. Für viele Menschen gelten die fernen Inseln als eine Art Paradies. Und tatsächlich kommt man wohl nirgendwo sonst ungezähmten Tieren so nahe wir auf diesen Inseln: Auf den unbewohnten Galapagosinseln verhalten sich die tiere so, als ob keine Menschen gäbe. Für die Besucher genauso faszinierend wie für die Entdeckungsreisenden früherer Jahrhunderte ist dabei die Zutraulichkeit, die sich die Tiere durch das Fehlen von natürlichen Feinden auf den Inseln bewahrt haben. Man kann das ganze Jahr über zu den Galapagosinseln reisen. Die bewohnten Inseln kann man dabei ganz gut allein besuchen. Anders sieht it bei den unbewohnten Inseln aus. Hier lassen die Behörden seit einigen Jahren nur eine begrenzte Zahl an Schiffen zu, und ohne Führer ist das Betreten nicht erlaubt. Die Inseln und ihre Tiere bleiben sich selbst überlassen, damit das Naturparadies auch weiterhin erhalten bleibt."
+            },
+            {
+                id: 5,
+                content: "Dass Elefanten in Thailand teurer sein können als ein 3er-BMW in München, liegt an ihrem enormen wirtschaftlichen Potenzial: Sie sind eine der Hauptattraktionen der thailändischen Tourismusindustrie. Jeder dritte Besucher des Landes möchte mit Elefanten in Kontakt kommen oder hat das bereits hinter sich, zeigt die Umfrage einer Tierschutzgruppe. Die Organisation schätzt, dass in dem Land mehr als 2000 Elefanten im Einsatz sind, um die Nachfrage der Urlauber zu bedienen - so viele wie in keinem anderen Land der Welt. Was für die Besitzer ein gutes Geschäft ist, steht immer häufiger bei Tierschützern in der Kritik: Elefantenreiten sei die grausamste Tierattraktion der Welt. Sie sprechen von von einer lebenslangen Qual für die Elefanten. Mehr als 100 Reiseveranstalter haben solche Angebote schon aus den Katalogen gestrichen. Dies feiern Tierschützer als Sieg: 'Elefanten sind Wildtiere, keine Entertainer.' Dass die Lebensbedingungen der Tourismuselefanten nicht artgerecht sind, ist bekannt. Doch selbst wenn sie nicht mehr als Einnahmequelle dienen, wird das an ihren Lebensumständen wenig ändern."
+            }
+        ];
+
+        const titles = [
+            { id: 'a', text: "Deutscher Forscher startet Expedition auf Vogelinsel in Südamerika" },
+            { id: 'b', text: "Die beliebtesten Reiseziele unter den europäischen Inseln" },
+            { id: 'c', text: "Fernreisen in einer unberührten Tierwelt" },
+            { id: 'd', text: "Geführte Bootsausflüge zu einsamen Badebuchten" },
+            { id: 'e', text: "Grüne Geisterinsel in Asien" },
+            { id: 'f', text: "Immer mehr Reiseunternehmen streichen Thailand aus ihrem Angebot" },
+            { id: 'g', text: "Inseln zählen weltweit zu den wichtigsten Reisedestinationen" },
+            { id: 'h', text: "Nachhaltiger Tourismus auf chinesischen Inseln" },
+            { id: 'i', text: "Tierparadies auf einer Nordseeinsel" },
+            { id: 'j', text: "Umstrittener Umgang mit Tieren als Touristenmagnet" }
+        ];
+
+        const correctAnswersPart1 = {1: 'e', 2: 'b', 3: 'i', 4: 'c', 5: 'j'};
+
+        // حالة التطبيق
+        let currentTextIndex = 0;
+        let selectedTitle = null;
+        let userAnswersPart1 = {};
+        let userAnswersPart2 = {};
+        let userAnswersPart3 = {};
+        let userAnswersSprachbausteine1 = {};
+        let userAnswersSprachbausteine2 = {};
+        let selectedWish = null;
+        let availableTitles = [...titles];
+        let currentGapSprachbausteine2 = null;
+        let availableWordsSprachbausteine2 = [];
+
+        // تهيئة التطبيق
+        function initApp() {
+            initializePart1();
+            setupEventListeners();
+        }
+
+        // ============ TEIL 1 ============
+        function initializePart1() {
+            currentTextIndex = 0;
+            selectedTitle = null;
+            userAnswersPart1 = {};
+            availableTitles = [...titles];
+            
+            displayCurrentText();
+            displayTitles();
+            updateProgress();
+            
+            document.getElementById('evaluation-part1').classList.add('hidden');
+            document.getElementById('next-text-btn').disabled = true;
+        }
+
+        function displayCurrentText() {
+            const currentText = texts[currentTextIndex];
+            document.getElementById('text-display').innerHTML = `
+                <h3>Text ${currentText.id}</h3>
+                <div class="text-content">${currentText.content}</div>
+            `;
+        }
+
+        function displayTitles() {
+            const container = document.getElementById('titles-container');
+            container.innerHTML = '';
+            
+            availableTitles.forEach(title => {
+                const button = document.createElement('button');
+                button.className = 'title-btn';
+                button.textContent = `${title.id}) ${title.text}`;
+                button.dataset.id = title.id;
+                button.onclick = () => selectTitle(title.id);
+                container.appendChild(button);
+            });
+        }
+
+        function selectTitle(titleId) {
+            document.querySelectorAll('.title-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            const selectedBtn = document.querySelector(`.title-btn[data-id="${titleId}"]`);
+            selectedBtn.classList.add('selected');
+            selectedTitle = titleId;
+            document.getElementById('next-text-btn').disabled = false;
+        }
+
+        function updateProgress() {
+            document.getElementById('progress1').textContent = `Text ${currentTextIndex + 1} von 5`;
+        }
+
+        function handleNextText() {
+            if (!selectedTitle) return;
+            
+            const currentTextId = texts[currentTextIndex].id;
+            userAnswersPart1[currentTextId] = selectedTitle;
+            
+            // إزالة العنوان المختار من القائمة
+            availableTitles = availableTitles.filter(title => title.id !== selectedTitle);
+            
+            currentTextIndex++;
+            
+            if (currentTextIndex < texts.length) {
+                selectedTitle = null;
+                displayCurrentText();
+                displayTitles();
+                document.getElementById('next-text-btn').disabled = true;
+                updateProgress();
+            } else {
+                showEvaluationPart1();
+            }
+        }
+
+        function showEvaluationPart1() {
+            let score = 0;
+            let feedbackHTML = '<h3>Auswertung:</h3>';
+            
+            for (let i = 1; i <= 5; i++) {
+                const userAnswer = userAnswersPart1[i];
+                const correctAnswer = correctAnswersPart1[i];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                if (isCorrect) score += 5;
+                
+                const userTitle = titles.find(t => t.id === userAnswer);
+                const correctTitle = titles.find(t => t.id === correctAnswer);
+                
+                feedbackHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Text ${i}:</strong></p>
+                        <p class="${isCorrect ? 'correct' : 'incorrect'}">
+                            Ihre Antwort: ${userAnswer ? userAnswer + ') ' + userTitle.text : 'Keine Antwort'}
+                        </p>
+                        ${!isCorrect ? `<p class="correct">Richtige Antwort: ${correctAnswer}) ${correctTitle.text}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('score1').textContent = score;
+            document.getElementById('feedback-part1').innerHTML = feedbackHTML;
+            document.getElementById('evaluation-part1').classList.remove('hidden');
+        }
+
+        // ============ TEIL 2 ============
+        const kristaText = `
+            <p><strong>Krista, der tierische Star</strong></p>
+            <p>Krista ist die schönste Kuh Deutschlands. Und jetzt auch noch ein Kinostar. Am letzten Donnerstag kam ein Film über die schwarz-weiß gefleckte Kuh und ihre Besitzer in einige norddeutsche Kinos. Wovon der Film handelt? Von Kristas Leben auf dem Hof der Familie Seeger in Bissel, einem kleinen Dorf in Norddeutschland.</p>
+            <p>Antje Schneider und Carsten Waldbauer sind Filmemacher. Vor einigen Jahren hatten sie die Idee, eine Dokumentation über Kühe zu machen, genauer gesagt über Holstein-Rinder. Die Holstein-Rinder sind eine der wichtigsten Rinderrassen weltweit, kommen aber trotz des deutschen Namens aus Nordamerika. Diese Kühe werden überwiegend als Milchvieh gehalten. Die Holstein-Rinder sind so verbreitet, dass sie inzwischen andere Rassen fast vollständig verdrängt haben.</p>
+            <p>Das gilt vor allem für die vielen Bauernhöfe in Deutschland, die ausschließlich Milch produzieren. Auf einem dieser Höfe wollten Antje Schneider und Carsten Waldbauer Aufnahmen für ihre Dokumentation machen, und die Wahl fiel auf den Hof der Familie Seeger. Doch als die beiden Filmemacher mit den Dreharbeiten beginnen wollten, sahen sie plötzlich - Krista. Krista änderte alles. Die Schönheit vom Lande beeindruckte Schneider und Waldbauer so sehr, dass sie den Plan für ihre Dokumentation gegen den Willen ihres Senders komplett änderten. Im Mittelpunkt sollte nun Krista stehen, die schönste Holstein-Kuh Deutschlands.</p>
+            <p>Krista gehört zur Weltelite. Auf Veranstaltungen wird sie immer wieder ausgezeichnet. Bei einer Tierschau in Italien erhielt sie zwar nicht den ersten Preis, aber trotzdem war sie unter den schönsten Kühen Europas. Kristas Besitzer Jörg Seeger ist begeistert von seinem Star im Stall.</p>
+            <p>Jörg und Janine Seeger erlauben dem Kinozuschauer interessante Einblicke in ihren Alltag auf dem Bauernhof. Die Kamera verfolgt zwar immer den Weg von Kuh Krista, aber zu sehen ist dabei natürlich auch die Arbeit der gesamten Familie auf dem Hof. Manchmal ist das auch ein romantisches Leben, es ist aber vor allem immer sehr arbeitsreich.</p>
+            <p>„Für mich sind Kühe nicht nur Nutztiere", sagt die Bäuerin Janine Seeger. Schon als Kind hätten ihr die Tiere Geborgenheit, manchmal Trost gespendet. Aber sie weiß, dass die Kühe Geld bringen müssen, entweder durch möglichst viel Milch oder durch viel Nachwuchs. Die kleinen Kälber lassen sich zu recht guten Preisen verkaufen, das lohnt sich für die Seegers.</p>
+            <p>Krista kann zunächst aus gesundheitlichen Gründen keine Kälber bekommen. Auch diese Problematik wird im Film gezeigt. Der Zuschauer merkt, dass Jörg Seeger enttäuscht ist: Seine beste Kuh kann kein Kalb bekommen. Aber es geht gut aus, denn Krista wird operiert und nach Ende der Dreharbeiten klappt it dann doch mit dem Nachwuchs für die Kuh.</p>
+            <p>Während der jahrelangen Dreharbeiten hat sich auch die Familie entwickelt. Mittlerweile haben die Seegers zwei Kinder. „Deshalb verändert sich im Film mein Gewicht etwas", erzählt Janine Seeger und lacht. Und wie ist es so, vor der Kamera zu stehen? „Erst ungewohnt, dann irgendwie vertraut", sagt die 32-Jährige. Zu den Filmemachern habe sich ein freundschaftliches Verhältnis entwickelt. „Wie schön, Carsten und Antje sind wieder da", habe es dann nur noch geheißen, wenn das Team anrückte.</p>
+            <p>Der Film zeigt aber auch, wie sich im Laufe der Jahre das Leben auf dem Hof der Seegers verändert hat und wie schwierig it auch hier geworden ist, mit Milchkühen Geld zu verdienen. Der Markt ist hart umkämpft und die Preise sinken immer weiter, denn die Verbraucher im Supermarkt greifen gerne zum günstigsten Produkt. Für viele ist it da nicht wichtig, wie die Milch produziert wurde. Auch das zeigt der Film, wenngleich eher nebenbei.</p>
+            <p>Familie Seeger ist stolz drauf, dass ein Film über ihren Hof und über die schöne Kuh Krista gedreht wurde. So heißt nun übrigens auch der Film: „Die schöne Krista". Am vergangenen Wochenende haben die Seegers den Film bei einem Hoffest gezeigt. Familie und Freunde sowie Nachbarn waren zu Gast, und alle haben sich über den Film gefreut.</p>
+            <p>„Die schöne Krista" ist auch in die Auswahl für den Deutschen Filmpreis gekommen, als einer der fünfzehn besten Dokumentarfilme. Die 500 Filmkritiker, die diese 15 Filme ausgewählt haben, waren begeistert. Schwieriger sei es, so die Produktionsfirma, die Kinobetreiber vom Film zu überzeugen. „Was sollen wir mit einer Kuh?", sei eine häufige Reaktion. Vielleicht würden sie ihre Meinung ändern, wenn Sie Krista einmal auf dem Hof gesehen hätten.</p>
+        `;
+
+        const questionsPart2 = [
+            {
+                id: 1,
+                text: "Holstein-Rinder:",
+                options: [
+                    { id: 'A', text: "sind in der Milchproduktion beliebter als andere Rinderrassen", correct: true },
+                    { id: 'B', text: "spielen in der Milchproduktion kaum eine Rolle", correct: false },
+                    { id: 'C', text: "stammen aus Norddeutschland", correct: false }
+                ]
+            },
+            {
+                id: 2,
+                text: "Die Kuh Krista:",
+                options: [
+                    { id: 'A', text: "hat bereits einige Preise gewonnen", correct: true },
+                    { id: 'B', text: "war Siegerin bei einer Veranstaltung in Italien", correct: false },
+                    { id: 'C', text: "wurde als schönste Kuh Europas ausgezeichnet", correct: false }
+                ]
+            },
+            {
+                id: 3,
+                text: "Während der Filmaufnahmen:",
+                options: [
+                    { id: 'A', text: "bekam Krista ein Kalb", correct: false },
+                    { id: 'B', text: "wäre Krista fast gestorben", correct: false },
+                    { id: 'C', text: "wurde Krista operiert", correct: true }
+                ]
+            },
+            {
+                id: 4,
+                text: "Die wirtschaftlichen Probleme von Milchbetrieben:",
+                options: [
+                    { id: 'A', text: "betreffen die Familie Seeger nicht", correct: false },
+                    { id: 'B', text: "sind eine Folge des Verbraucherverhaltens", correct: true },
+                    { id: 'C', text: "werden im Film ausführlich behandelt", correct: false }
+                ]
+            },
+            {
+                id: 5,
+                text: "„Die schöne Krista\":",
+                options: [
+                    { id: 'A', text: "begeistert Kinobetreiber bislang nicht", correct: true },
+                    { id: 'B', text: "könnte die Kritiker nicht überzeugen", correct: false },
+                    { id: 'C', text: "wurde als beste Dokumentation ausgezeichnet", correct: false }
+                ]
+            }
+        ];
+
+        function initializePart2() {
+            userAnswersPart2 = {};
+            document.getElementById('krista-text').innerHTML = kristaText;
+            displayQuestions();
+            document.getElementById('evaluation-part2').classList.add('hidden');
+        }
+
+        function displayQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questionsPart2.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.innerHTML = `<h3>${question.id}) ${question.text}</h3>`;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options-container';
+                
+                question.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    button.dataset.id = option.id;
+                    button.dataset.questionId = question.id;
+                    button.textContent = option.text;
+                    button.setAttribute('data-option', option.id);
+                    button.onclick = () => selectOption(question.id, option.id);
+                    optionsContainer.appendChild(button);
+                });
+                
+                questionDiv.appendChild(optionsContainer);
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(questionId, optionId) {
+            document.querySelectorAll(`.option-btn[data-question-id="${questionId}"]`).forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            const selectedBtn = document.querySelector(`.option-btn[data-question-id="${questionId}"][data-id="${optionId}"]`);
+            selectedBtn.classList.add('selected');
+            userAnswersPart2[questionId] = optionId;
+        }
+
+        function evaluatePart2() {
+            const answeredQuestions = Object.keys(userAnswersPart2).length;
+            if (answeredQuestions < 5) {
+                alert("Bitte beantworten Sie alle Fragen bevor Sie auswerten.");
+                return;
+            }
+            
+            let score = 0;
+            let feedbackHTML = '<h3>Auswertung:</h3>';
+            
+            questionsPart2.forEach(question => {
+                const userAnswer = userAnswersPart2[question.id];
+                const correctOption = question.options.find(opt => opt.correct);
+                const isCorrect = userAnswer === correctOption.id;
+                
+                if (isCorrect) score += 5;
+                
+                const selectedOption = question.options.find(opt => opt.id === userAnswer);
+                
+                feedbackHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Frage ${question.id}:</strong> ${question.text}</p>
+                        <p class="${isCorrect ? 'correct' : 'incorrect'}">
+                            Ihre Antwort: ${userAnswer}) ${selectedOption.text}
+                        </p>
+                        ${!isCorrect ? `<p class="correct">Richtige Antwort: ${correctOption.id}) ${correctOption.text}</p>` : ''}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('score2').textContent = score;
+            document.getElementById('feedback-part2').innerHTML = feedbackHTML;
+            document.getElementById('evaluation-part2').classList.remove('hidden');
+        }
+
+        // ============ TEIL 3 ============
+        const tvPrograms = [
+            {
+                id: 'A',
+                title: "Es geschah im August",
+                time: "23.15 3SAT",
+                description: "Ullrich Kasten und Hans-Hermann Hertle schildern in ihrer hervorragenden Dokumentation anhand von Archivmaterial minutiös sämtliche Stationen des Mauerbaus. Sie erzählen die Vorgeschichte der Berlin-Krise und beleuchten die Hintergründe der Teilung Deutschlands. Ferner haben sie Zeitzeugen nach ihren Reaktionen auf das einschneidende Ereignis befragt. Zu Wort kommen in dem Film nicht nur namhafte Vertreter der internationalen Politik, sondern auch Grenzsoldaten, Flüchtlinge und Angehörige von Maueropfern."
+            },
+            {
+                id: 'B',
+                title: "Joja Wendt",
+                time: "",
+                description: "Ob Klassik, Rock'n'Roll oder Jazz, Joja Wendt, Hamburger Pianist mit enormen Entertainer-Qualitäten, variiert bekannte Songs und stellt seine Fingerfertigkeit auch in eigenen Kompositionen unter Beweis. Stargast in dem heutigen Fernseh-Special ist die Schlagersängerin Michelle mit dem Titel 'Ich schicke dir jetzt einen Engel'."
+            },
+            {
+                id: 'C',
+                title: "Einfach unwiderstehlich",
+                time: "20.15 SAT1",
+                description: "Gut kochen kann Amanda nicht. Folglich steht ihr kleines, von der Mutter geerbtes Restaurant in Manhattan kurz vor dem Aus. Da entflieht plötzlich ein Krebs aus ihrem Einkaufskorb und sorgt mit seinen Zauberkünsten für lukullische Sensationen. Tom, Manager eines Gourmet-Restaurants an der Fifth Avenue, kommt als einer der ersten in deren Genuss. Amanda hat sich in ihn verliebt, als der schon bekannte Krebs unter Toms Hosenbein flüchtet. Seine Zauberkräfte werden dringend gebraucht, denn Tom gehört zu den Männern, die ziemlich viel Angst vor Liebesbeziehungen haben."
+            },
+            {
+                id: 'D',
+                title: "New York Express",
+                time: "22.00 HR",
+                description: "Aus Sorge um die nationale Sicherheit versteckt der amerikanische Geheimdienst den genialen, aber vermeintlich psychisch kranken Physiker Arthur Vincenti. Der völlig verrückte New Yorker Psychiater Dr. Snow erhält den Auftrag, ihn zu heilen. Immer nachts wird er mit verbundenen Augen zu dem Versteck gebracht. Aber auch einige Gangster sind nicht untätig. Sie haben es auf das Wissen des Geheimnisträgers Vincenti abgesehen, das sie fremden Spionen verkaufen möchten."
+            },
+            {
+                id: 'E',
+                title: "Kein Vater von gestern",
+                time: "20.15 PRO 7",
+                description: "Er schreit wie am Spieß, wenn er lange Hosen tragen soll, und lacht sich kaputt, wenn er die Katze in eine Mülltüte gesteckt hat. Alles ist einfacher, als sich um den 5-jährigen Calvin zu kümmern. Doch sein liebevoller Vater Russell, der den Jungen allein erzieht, meistert sämtliche Katastrophen mit Bravour und Geduld. Weil sich Kind und Karriere nicht unter einen Hut bringen ließen, verlor der Jurist einen tollen Job in einer renommierten Chicagoer Anwaltskanzlei. Jetzt sitzt er mit seinem Sohn in einem Dorf in Kansas und arbeitet in der Kanzlei eines Freundes. Die Bekanntschaft mit der attraktiven Beth bringt neuen Schwung in sein Leben. Doch da taucht Russells Ex-Ehefrau wieder auf."
+            },
+            {
+                id: 'F',
+                title: "Nur nich' nach Hause",
+                time: "22.45 SAT1",
+                description: "'Hier in Berlin bei meinen Freunden habe ich mein Zuhause hinter mir gelassen. Hier geht's mir gut. Ich bin endlich frei', sagt Sascha. Der 16-Jährige ist einer der Jugendlichen, die hierzulande auf der Straße leben. Sie schlafen in Notunterkünften, Treppenhäusern und U-Bahn-Stationen, betteln tagsüber Passanten um Kleingeld an. Peter Schmidt hat Sascha mehrere Wochen lang begleitet und ihn nach seinen Wünschen und Hoffnungen gefragt. Zudem beleuchtet der Filmautor die individuelle Geschichte des Jugendlichen."
+            },
+            {
+                id: 'G',
+                title: "Großer Kick auf schmalem Grat",
+                time: "21.15 ARD",
+                description: "Mit Sandalen und T-Shirt hängen sie in den Felswänden, ihr Handy halten sie für eine Lebensversicherung, die Alpen für einen Freizeitpark. Vierzig Menschen verunglücken jedes Jahr tödlich am Montblanc, bis zu eintausend Einsätze fliegt die Bergwacht Chamonix pro Saison. Filmer Oliver Baumgart begleitet die Retter zwei Wochen lang."
+            },
+            {
+                id: 'H',
+                title: "Zwei Engel mit vier Fäusten: Schwere Jungs",
+                time: "20.15 RTL",
+                description: "'Schwere Jungs' bildet den Auftakt zu einer sechsteiligen Reihe mit Actionkomödien: Hau-drauf-Filme, wie sie schon unzählige Male mit dem Schläger-Duo Terence Hill und Bud Spencer über den Bildschirm flimmerten. Die beiden Gauner Joe und Bob fliehen aus dem Gefängnis und finden als Mönche getarnt Unterschlupf in einer Missionsstation."
+            },
+            {
+                id: 'I',
+                title: "Olympia-Highlights",
+                time: "17.30 ZDF",
+                description: "Nach den Weltcup-Siegen in Willingen und Sapporo stehen die Chancen für das österreichische Team gut, beim Skispringen ganz weit vorn zu landen. Überflieger Gregor Schlierenzauer und sein Mannschaftskollege Thomas Morgenstern sind jedenfalls in blendender Verfassung. Die deutschen Springer Martin Schmitt und Jörg Ritzerfeld werden sich anstrengen müssen. Übertragung von der 120-Meter-Skisprungschanze im Utah Olympic Park."
+            },
+            {
+                id: 'J',
+                title: "Basler Fasnacht",
+                time: "",
+                description: "Man darf gespannt sein, wie viel Spott die für ihre spitzen Zungen bekannten Basler Fasnächtler für das vergangene Jahr übrig haben. DRS überträgt die Straßenfasnacht, den Umzug der Pfeifen- und Trommlergruppen, die ihre Themen präsentieren, live. Die fachkundigen Kommentare zum Karneval am Oberrhein liefern Robert Pichler und der Basler Fastnachtsjournalist Roger Thiriet."
+            },
+            {
+                id: 'K',
+                title: "Rockpalast",
+                time: "0.05 BR",
+                description: "Dreizehn Alben hat die vielköpfige korsische Gruppe 'I Muvrini' um die Brüder Jean-Francois und Alain Bernardini bereits veröffentlicht. Hierzulande galten die 'wilden Schafe' noch bis vor Kurzem als Geheimtipp. Inzwischen sind die Musiker mit ihrer Mischung aus korsischer Folklore, afrikanischen und keltischen Elementen, aber auch aus Jazz, Pop und Cajun bei uns bekannt."
+            },
+            {
+                id: 'L',
+                title: "Mephisto",
+                time: "20.15 PHOENIX",
+                description: "Man sollte meinen, Schauspieler Hendrik Höfgen wäre gegen unmoralische Angebote gefeit. Schließlich feierte er zur Zeit der Weimarer Republik große Erfolge in der Rolle des Mephisto. Der Mann müsste also wissen, wie schnell es gehen kann, dass man seine Seele verkauft. Als die Nazis die Macht ergreifen, stellt Höfgen seine Kunst ganz in den Dienst der neuen Herrscher. Und bald wird er zum Intendanten des Staatstheaters ernannt. Das Drama um Kunst und Politik entstand nach dem gleichnamigen Roman von Klaus Mann."
+            }
+        ];
+
+        const wishes = [
+            { id: 11, text: "Ein Bekannter möchte einen Film sehen, der nach dem Werk eines Schriftstellers gedreht wurde." },
+            { id: 12, text: "Bekannte interessieren sich für Wintersportveranstaltungen." },
+            { id: 13, text: "Sie suchen eine Musiksendung. Sie mögen besonders Klaviermusik." },
+            { id: 14, text: "Sie mögen Filme mit viel Action und viel Spaß. Ihre Lieblingshelden können auch mal zuschlagen." },
+            { id: 15, text: "Ein Bekannter interessiert sich für korsische Geschichte." },
+            { id: 16, text: "Sie mögen Familienkomödien, besonders mit frechen Kindern." },
+            { id: 17, text: "Eine Bekannte interessiert sich für die Geschichte des bis 1989 geteilten Berlins." },
+            { id: 18, text: "Sie sehen gern spannende, aber auch spaßige Agentenfilme." },
+            { id: 19, text: "Sie würden gern etwas über Großstadtjugendliche erfahren, die am Rand der Gesellschaft leben." },
+            { id: 20, text: "Sie möchten im nächsten Urlaub bergsteigen und sich über die Risiken informieren." }
+        ];
+
+        const correctAnswersPart3 = {
+            11: 'L', 12: 'I', 13: 'B', 14: 'H', 15: 'X',
+            16: 'E', 17: 'A', 18: 'D', 19: 'F', 20: 'X'
+        };
+
+        function initializePart3() {
+            userAnswersPart3 = {};
+            selectedWish = null;
+            displayTVPrograms();
+            displayWishes();
+            document.getElementById('evaluation-part3').classList.add('hidden');
+        }
+
+        function displayTVPrograms() {
+            const container = document.getElementById('programs-container');
+            container.innerHTML = '';
+            
+            tvPrograms.forEach(program => {
+                const programDiv = document.createElement('div');
+                programDiv.className = 'television-program';
+                programDiv.dataset.programId = program.id;
+                
+                let timeHTML = program.time ? `<div class="program-time">${program.time}</div>` : '';
+                
+                programDiv.innerHTML = `
+                    <div class="program-title">${program.id}) ${program.title}</div>
+                    ${timeHTML}
+                    <div class="program-description">${program.description}</div>
+                    <div class="answer-drop-zone" data-program-id="${program.id}" onclick="handleDropZoneClick('${program.id}')">
+                        <span>Hier Antwort ablegen</span>
+                    </div>
+                `;
+                
+                container.appendChild(programDiv);
+            });
+        }
+
+        function displayWishes() {
+            const container = document.getElementById('wishes-container');
+            container.innerHTML = '';
+            
+            wishes.forEach(wish => {
+                const wishDiv = document.createElement('div');
+                wishDiv.className = 'wish-item';
+                wishDiv.dataset.wishId = wish.id;
+                
+                wishDiv.innerHTML = `
+                    <div class="wish-number">${wish.id}</div>
+                    <div class="wish-text">${wish.text}</div>
+                    <div class="no-match-circle" onclick="toggleNoMatch(${wish.id})"></div>
+                `;
+                
+                wishDiv.onclick = (e) => {
+                    if (!e.target.classList.contains('no-match-circle')) {
+                        selectWish(wish.id);
+                    }
+                };
+                
+                container.appendChild(wishDiv);
+            });
+        }
+
+        function selectWish(wishId) {
+            // لا يمكن اختيار عنصر تم وضع علامة X عليه
+            const wishCircle = document.querySelector(`.wish-item[data-wish-id="${wishId}"] .no-match-circle`);
+            if (wishCircle.classList.contains('selected')) {
+                return;
+            }
+            
+            document.querySelectorAll('.wish-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            const wishItem = document.querySelector(`.wish-item[data-wish-id="${wishId}"]`);
+            wishItem.classList.add('selected');
+            selectedWish = wishId;
+        }
+
+        window.handleDropZoneClick = function(programId) {
+            if (!selectedWish) {
+                alert("Bitte wählen Sie zuerst einen Wunsch aus der Liste aus.");
+                return;
+            }
+            
+            // لا يمكن وضع عنصر تم وضع علامة X عليه
+            const wishCircle = document.querySelector(`.wish-item[data-wish-id="${selectedWish}"] .no-match-circle`);
+            if (wishCircle.classList.contains('selected')) {
+                alert("Ein Wunsch mit X kann nicht einer Sendung zugeordnet werden.");
+                return;
+            }
+            
+            placeWishInDropZone(selectedWish, programId);
+        };
+
+        function placeWishInDropZone(wishId, programId) {
+            removeWishFromAllDropZones(wishId);
+            
+            const wishItem = document.querySelector(`.wish-item[data-wish-id="${wishId}"]`);
+            
+            // إضافة class للإشارة إلى أن العنصر تم وضعه (ولكنه لا يختفي)
+            wishItem.classList.add('with-x');
+            
+            const dropZone = document.querySelector(`.answer-drop-zone[data-program-id="${programId}"]`);
+            const wish = wishes.find(w => w.id == wishId);
+            
+            const droppedItem = document.createElement('div');
+            droppedItem.className = 'dropped-item';
+            droppedItem.dataset.wishId = wishId;
+            droppedItem.innerHTML = `
+                ${wish.id}) ${wish.text}
+                <button onclick="removeDroppedItem(${wishId}, '${programId}'); event.stopPropagation();" style="background:none;border:none;color:white;float:right;cursor:pointer;font-weight:bold;font-size:1.2rem;">×</button>
+            `;
+            
+            dropZone.innerHTML = '';
+            dropZone.appendChild(droppedItem);
+            
+            userAnswersPart3[wishId] = programId;
+            wishItem.classList.remove('selected');
+            selectedWish = null;
+        }
+
+        function removeWishFromAllDropZones(wishId) {
+            document.querySelectorAll('.answer-drop-zone').forEach(zone => {
+                if (zone.querySelector(`.dropped-item[data-wish-id="${wishId}"]`)) {
+                    zone.innerHTML = '<span>Hier Antwort ablegen</span>';
+                }
+            });
+        }
+
+        window.removeDroppedItem = function(wishId, programId) {
+            const dropZone = document.querySelector(`.answer-drop-zone[data-program-id="${programId}"]`);
+            dropZone.innerHTML = '<span>Hier Antwort ablegen</span>';
+            
+            const wishItem = document.querySelector(`.wish-item[data-wish-id="${wishId}"]`);
+            wishItem.classList.remove('with-x');
+            
+            delete userAnswersPart3[wishId];
+        };
+
+        window.toggleNoMatch = function(wishId) {
+            const wishCircle = document.querySelector(`.wish-item[data-wish-id="${wishId}"] .no-match-circle`);
+            const isSelected = wishCircle.classList.contains('selected');
+            
+            // إزالة من أي منطقة إسقاط إذا كان موضوعاً هناك
+            removeWishFromAllDropZones(wishId);
+            
+            const wishItem = document.querySelector(`.wish-item[data-wish-id="${wishId}"]`);
+            
+            if (isSelected) {
+                // إلغاء التحديد
+                wishCircle.classList.remove('selected');
+                wishItem.classList.remove('with-x');
+                delete userAnswersPart3[wishId];
+            } else {
+                // تحديد
+                wishCircle.classList.add('selected');
+                wishItem.classList.add('with-x');
+                userAnswersPart3[wishId] = 'X';
+                
+                // إلغاء اختيار العنصر إذا كان محدداً
+                wishItem.classList.remove('selected');
+                if (selectedWish === wishId) {
+                    selectedWish = null;
+                }
+            }
+        };
+
+        function evaluatePart3() {
+            const answeredWishes = Object.keys(userAnswersPart3).length;
+            if (answeredWishes < wishes.length) {
+                alert("Bitte beantworten Sie alle Wünsche bevor Sie auswerten.");
+                return;
+            }
+            
+            let score = 0;
+            let feedbackHTML = '<h3>Auswertung:</h3>';
+            
+            for (let i = 11; i <= 20; i++) {
+                const userAnswer = userAnswersPart3[i];
+                const correctAnswer = correctAnswersPart3[i];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                if (isCorrect) score += 2.5;
+                
+                const wish = wishes.find(w => w.id === i);
+                let userAnswerText = '';
+                let correctAnswerText = '';
+                
+                if (userAnswer === 'X') {
+                    userAnswerText = 'X (Keine passende Sendung)';
+                } else if (userAnswer) {
+                    const program = tvPrograms.find(p => p.id === userAnswer);
+                    userAnswerText = `${userAnswer}) ${program.title}`;
+                }
+                
+                if (correctAnswer === 'X') {
+                    correctAnswerText = 'X (Keine passende Sendung)';
+                } else {
+                    const correctProgram = tvPrograms.find(p => p.id === correctAnswer);
+                    correctAnswerText = `${correctAnswer}) ${correctProgram.title}`;
+                }
+                
+                feedbackHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Wunsch ${i}:</strong> ${wish.text}</p>
+                        <p class="${isCorrect ? 'correct' : 'incorrect'}">
+                            Ihre Antwort: ${userAnswerText}
+                        </p>
+                        ${!isCorrect ? `<p class="correct">Richtige Antwort: ${correctAnswerText}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('score3').textContent = score.toFixed(1);
+            document.getElementById('feedback-part3').innerHTML = feedbackHTML;
+            document.getElementById('evaluation-part3').classList.remove('hidden');
+        }
+
+        // ============ SPRACHBAUSTEINE 1 ============
+        const letterText = `
+            <p><strong>Hallo Ferdinand, oder Hallo Phillip', oder Hallo Christopher</strong></p>
+            <p>nun habe ich mich schon so lange nicht bei dir gemeldet - das tut mir wirklich leid! Ich hatte in den vergangenen Monaten viel Stress, weil ich ja nun studiere und nebenbei noch arbeiten muss, (1) <span class="gap" id="gap1" onclick="selectGapSprachbausteine1(1)">_____</span> meine Miete und alles andere bezahlen zu können. Zum Glück macht mir mein Nebenjob wenigstens Spaß. Ich weiß nicht, (2) <span class="gap" id="gap2" onclick="selectGapSprachbausteine1(2)">_____</span> ich das sonst durchhalten würde.</p>
+            <p>oft sehr anstrengend, (3) <span class="gap" id="gap3" onclick="selectGapSprachbausteine1(3)">_____</span> anderseits ist dauernd was los, es vielleicht habe ich dir schon erzählt, dass ich abends und am Wochenende in einer Kneipe in der Küche helfe. Das ist zwar wird nicht langweilig, und meine Kollegen sind total nett. Erinnerst du dich noch an unsere Zeit in der Grundschule? Mit acht Jahren wollte ich ja (4) <span class="gap" id="gap4" onclick="selectGapSprachbausteine1(4)">_____</span> Kellnerin werden, weil man da Trinkgeld bekommt. Naja, jetzt bin ich in der Küche gelandet, knapp daneben ist auch vorbei.</p>
+            <p>Was macht denn deine Ausbildung? Wenn ich (5) <span class="gap" id="gap5" onclick="selectGapSprachbausteine1(5)">_____</span> nicht täusche, bist du ja in einem halben Jahr schon fertig, oder? Das ist ja nicht mehr lang!</p>
+            <p>Neulich habe ich übrigens Tina und Kevin hier in der Nähe der Uni getroffen - die waren ja schon ein Paar, (6) <span class="gap" id="gap6" onclick="selectGapSprachbausteine1(6)">_____</span> wir noch in der Schule gegangen sind, und jetzt will sie tatsächlich verheiratet! Wie sehen denn deine Pläne für die (7) <span class="gap" id="gap7" onclick="selectGapSprachbausteine1(7)">_____</span> Wochenenden aus? Wir könnten uns ja vielleicht mal wieder treffen und in Ruhe quatschen - hättest du Lust (8) <span class="gap" id="gap8" onclick="selectGapSprachbausteine1(8)">_____</span> ?</p>
+            <p>In meiner Straße hat vor einem Monat ein nettes kleines Café aufgemacht, die haben nicht nur sehr leckere Kuchen, (9) <span class="gap" id="gap9" onclick="selectGapSprachbausteine1(9)">_____</span> auch einige kleine Gerichte zu wirklich günstigen Preisen. Wäre das was (10) <span class="gap" id="gap10" onclick="selectGapSprachbausteine1(10)">_____</span> dich?</p>
+            <p>Mail wir doch einfach, wenn du magst, ich würde mich freuen.</p>
+            <p>Viele Grüße,<br>Nadine</p>
+        `;
+
+        const sprachbausteine1Questions = [
+            {
+                id: 1,
+                options: [
+                    { id: 'A', text: "damit", correct: false },
+                    { id: 'B', text: "für", correct: false },
+                    { id: 'C', text: "um", correct: true }
+                ]
+            },
+            {
+                id: 2,
+                options: [
+                    { id: 'A', text: "wann", correct: false },
+                    { id: 'B', text: "wie", correct: true },
+                    { id: 'C', text: "wo", correct: false }
+                ]
+            },
+            {
+                id: 3,
+                options: [
+                    { id: 'A', text: "damit", correct: false },
+                    { id: 'B', text: "denn", correct: false },
+                    { id: 'C', text: "doch", correct: true }
+                ]
+            },
+            {
+                id: 4,
+                options: [
+                    { id: 'A', text: "bestimmt", correct: false },
+                    { id: 'B', text: "unbedingt", correct: true },
+                    { id: 'C', text: "völlig", correct: false }
+                ]
+            },
+            {
+                id: 5,
+                options: [
+                    { id: 'A', text: "dich", correct: false },
+                    { id: 'B', text: "mich", correct: true },
+                    { id: 'C', text: "sich", correct: false }
+                ]
+            },
+            {
+                id: 6,
+                options: [
+                    { id: 'A', text: "als", correct: true },
+                    { id: 'B', text: "da", correct: false },
+                    { id: 'C', text: "wenn", correct: false }
+                ]
+            },
+            {
+                id: 7,
+                options: [
+                    { id: 'A', text: "jetzigen", correct: false },
+                    { id: 'B', text: "kommenden", correct: true },
+                    { id: 'C', text: "letzten", correct: false }
+                ]
+            },
+            {
+                id: 8,
+                options: [
+                    { id: 'A', text: "danach", correct: false },
+                    { id: 'B', text: "darüber", correct: false },
+                    { id: 'C', text: "dazu", correct: true }
+                ]
+            },
+            {
+                id: 9,
+                options: [
+                    { id: 'A', text: "als", correct: true },
+                    { id: 'B', text: "ebenso", correct: false },
+                    { id: 'C', text: "oder", correct: false }
+                ]
+            },
+            {
+                id: 10,
+                options: [
+                    { id: 'A', text: "einen", correct: false },
+                    { id: 'B', text: "einfach", correct: true },
+                    { id: 'C', text: "einzig", correct: false }
+                ]
+            }
+        ];
+
+        const correctAnswersSprachbausteine1 = {
+            1: 'C', 2: 'B', 3: 'C', 4: 'B', 5: 'B',
+            6: 'A', 7: 'B', 8: 'C', 9: 'A', 10: 'B'
+        };
+
+        function initializeSprachbausteine1() {
+            userAnswersSprachbausteine1 = {};
+            
+            // عرض النص مع الفجوات
+            document.getElementById('letter-text').innerHTML = letterText;
+            
+            // عرض أسئلة الفجوات
+            displaySprachbausteine1Questions();
+            
+            document.getElementById('evaluation-sprachbausteine1').classList.add('hidden');
+        }
+
+        function displaySprachbausteine1Questions() {
+            const container = document.getElementById('gap-questions-container');
+            container.innerHTML = '';
+            
+            sprachbausteine1Questions.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.innerHTML = `<h3>Lücke ${question.id}:</h3>`;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'gap-options';
+                
+                question.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'gap-btn';
+                    button.dataset.id = option.id;
+                    button.dataset.questionId = question.id;
+                    button.textContent = `${option.id}) ${option.text}`;
+                    button.onclick = () => selectSprachbausteine1Option(question.id, option.id);
+                    optionsContainer.appendChild(button);
+                });
+                
+                questionDiv.appendChild(optionsContainer);
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectGapSprachbausteine1(gapId) {
+            // Highlight the selected gap
+            document.querySelectorAll('.gap').forEach(gap => {
+                gap.style.backgroundColor = '';
+            });
+            
+            const gapElement = document.getElementById(`gap${gapId}`);
+            gapElement.style.backgroundColor = '#e7f0ff';
+        }
+
+        function selectSprachbausteine1Option(questionId, optionId) {
+            // تحديث النص مباشرة في الفجوة
+            const gapElement = document.getElementById(`gap${questionId}`);
+            const selectedOption = sprachbausteine1Questions[questionId-1].options.find(opt => opt.id === optionId);
+            
+            gapElement.textContent = selectedOption.text;
+            gapElement.dataset.selected = optionId;
+            
+            // إزالة التحديد من جميع الخيارات لهذا السؤال
+            document.querySelectorAll(`.gap-btn[data-question-id="${questionId}"]`).forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // تحديد الخيار المختار
+            const selectedBtn = document.querySelector(`.gap-btn[data-question-id="${questionId}"][data-id="${optionId}"]`);
+            selectedBtn.classList.add('selected');
+            
+            // حفظ الإجابة
+            userAnswersSprachbausteine1[questionId] = optionId;
+        }
+
+        function evaluateSprachbausteine1() {
+            const answeredQuestions = Object.keys(userAnswersSprachbausteine1).length;
+            if (answeredQuestions < 10) {
+                alert("Bitte beantworten Sie alle Fragen bevor Sie auswerten.");
+                return;
+            }
+            
+            let score = 0;
+            let feedbackHTML = '<h3>Auswertung:</h3>';
+            
+            // تحديث الفجوات في النص بالألوان
+            for (let i = 1; i <= 10; i++) {
+                const userAnswer = userAnswersSprachbausteine1[i];
+                const correctAnswer = correctAnswersSprachbausteine1[i];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                if (isCorrect) score += 1.5;
+                
+                const gapElement = document.getElementById(`gap${i}`);
+                gapElement.classList.remove('correct', 'incorrect');
+                
+                if (isCorrect) {
+                    gapElement.classList.add('correct');
+                } else {
+                    gapElement.classList.add('incorrect');
+                }
+                
+                // تحديث أزرار الخيارات بالألوان
+                document.querySelectorAll(`.gap-btn[data-question-id="${i}"]`).forEach(btn => {
+                    btn.classList.remove('correct-answer', 'wrong-answer');
+                    
+                    if (btn.dataset.id === correctAnswer) {
+                        btn.classList.add('correct-answer');
+                    } else if (btn.dataset.id === userAnswer && !isCorrect) {
+                        btn.classList.add('wrong-answer');
+                    }
+                });
+                
+                const userOption = sprachbausteine1Questions[i-1].options.find(opt => opt.id === userAnswer);
+                const correctOption = sprachbausteine1Questions[i-1].options.find(opt => opt.id === correctAnswer);
+                
+                feedbackHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Lücke ${i}:</strong></p>
+                        <p class="${isCorrect ? 'correct' : 'incorrect'}">
+                            Ihre Antwort: ${userAnswer}) ${userOption.text}
+                        </p>
+                        ${!isCorrect ? `<p class="correct">Richtige Antwort: ${correctAnswer}) ${correctOption.text}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('score-sprachbausteine1').textContent = score.toFixed(1);
+            document.getElementById('feedback-sprachbausteine1').innerHTML = feedbackHTML;
+            document.getElementById('evaluation-sprachbausteine1').classList.remove('hidden');
+        }
+
+        // ============ SPRACHBAUSTEINE 2 ============
+        const fahrradText = `
+            <p><strong>Das Fahrrad: ernsthafte Konkurrenz fürs Auto?</strong></p>
+            <p>Welches Fortbewegungsmittel, denken Sie, wird in Deutschland am häufigsten benutzt? Natürlich das Automobil. Volkswagen, Porsche, Mercedes Benz, BMW, Audi: In (1) <span class="gap" id="sb2-gap1" onclick="selectGapSprachbausteine2(1)">_____</span> einem anderen Land gibt es so viele Automobilfabriken wie in Deutschland, spielt die Automobilindustrie eine so große Rolle. Nahezu jeder Haushalt verfügt über mindestens ein Auto, das Auto spielt im Leben der Deutschen eine große Rolle, sowohl als Fortbewegungsmittel zum Arbeitsplatz oder in den Urlaub als auch als Statussymbol: Zeig mir dein Auto und ich weiß, wer du bist.</p>
+            <p>Doch hat das Autofahren auch Schattenseiten. Mangelnde Bewegungsmöglichkeiten, gesundheitliche Probleme und Stress bringen zumindest in den Großstädten immer mehr Autofahrer dazu, sich vom Automobil freizumachen und (2) <span class="gap" id="sb2-gap2" onclick="selectGapSprachbausteine2(2)">_____</span> ein anderes Verkehrsmittel umzusteigen, das in dem Ruf steht, gesünder zu sein als das Auto: das Fahrrad. Nicht nur in der Freizeit, sondern auch auf dem Weg zum Arbeitsplatz wird das Rad benutzt. "Ich habe keine Lust, Morgen für Morgen im Stau zu stehen und Zeit zu verlieren", sagt Bettina Meier 25: "Da ist es viel entspannender, auf den zumeist gut ausgebauten Fahrradwegen an den im Stau wartenden Fahrzeugen (3) <span class="gap" id="sb2-gap3" onclick="selectGapSprachbausteine2(3)">_____</span> und ausgeruht am Arbeitsplatz anzukommen."</p>
+            <p>Dass Fahrradfahren um einiges gesünder ist, als hinter dem Lenkrad zu sitzen, bestätigen auch die Mediziner. Wer Fahrrad fährt (4) <span class="gap" id="sb2-gap4" onclick="selectGapSprachbausteine2(4)">_____</span> zu sitzen, bringt seinen Blutkreislauf in Schwung, stärkt die Abwehrkräfte des Körpers und trainiert seinen Körper. Auch die Bewegung an der frischen Luft tut Menschen gut, die sich sonst die meiste Zeit (5) <span class="gap" id="sb2-gap5" onclick="selectGapSprachbausteine2(5)">_____</span> geschlossener Räume in Büros, Schulen oder Fabriken aufhalten (6) <span class="gap" id="sb2-gap6" onclick="selectGapSprachbausteine2(6)">_____</span></p>
+            <p>Auch die Geschäftswelt hat die Fahrradfahrer als Kunden entdeckt. Ein breites Angebot (7) <span class="gap" id="sb2-gap7" onclick="selectGapSprachbausteine2(7)">_____</span> Zubehör für Fahrräder von schicken Radfelgen über sportliche Mehrganggetriebe, mit denen Berge kein Problem mehr darstellen, bis zur Designer-Trinkflasche machen aus dem einfachen Fahrrad ein exlusives Fahrzeug. Und natürlich darf bei keinem Fahrradfahrer eine aufwändige Sicherheitsausstattung mehr fehlen: Schutzhelme, Ellenbogen- und Knieschützer, die das Fahrrad im Falle eines Unfalls fast so sicher wie einen Panzer machen (8) <span class="gap" id="sb2-gap8" onclick="selectGapSprachbausteine2(8)">_____</span></p>
+            <p>Nur wenn es regnet - und das passiert in Deutschland leider nicht so selten -, (9) <span class="gap" id="sb2-gap9" onclick="selectGapSprachbausteine2(9)">_____</span> sind die Autoschlangen wieder länger. (10) <span class="gap" id="sb2-gap10" onclick="selectGapSprachbausteine2(10)">_____</span> einen praktischen Wetterschutz für Radfahrer haben die Geschäfte noch nicht im Angebot.</p>
+        `;
+
+        const sprachbausteine2Words = [
+            { id: 'A', text: "AN" },
+            { id: 'B', text: "AUF" },
+            { id: 'C', text: "BEINAHE" },
+            { id: 'D', text: "DAFÜR" },
+            { id: 'E', text: "DANN" },
+            { id: 'F', text: "DÜRFEN" },
+            { id: 'H', text: "FAST" },
+            { id: 'I', text: "INNERHALB" },
+            { id: 'J', text: "KAUM" },
+            { id: 'K', text: "MÜSSEN" },
+            { id: 'L', text: "SOLLEN" },
+            { id: 'M', text: "STATT" },
+            { id: 'N', text: "VOR" },
+            { id: 'O', text: "VORBEI" }
+        ];
+
+        const correctAnswersSprachbausteine2 = {
+            1: 'J', 2: 'B', 3: 'O', 4: 'M', 5: 'I',
+            6: 'K', 7: 'A', 8: 'L', 9: 'E', 10: 'F'
+        };
+
+        function initializeSprachbausteine2() {
+            userAnswersSprachbausteine2 = {};
+            currentGapSprachbausteine2 = null;
+            availableWordsSprachbausteine2 = [...sprachbausteine2Words];
+            
+            // عرض النص مع الفجوات
+            document.getElementById('fahrrad-text').innerHTML = fahrradText;
+            
+            // عرض كلمات الخيارات
+            displayWordOptions();
+            
+            document.getElementById('evaluation-sprachbausteine2').classList.add('hidden');
+        }
+
+        function displayWordOptions() {
+            const container = document.getElementById('word-options-container');
+            container.innerHTML = '';
+            
+            availableWordsSprachbausteine2.forEach(word => {
+                const button = document.createElement('button');
+                button.className = 'word-option-btn';
+                button.dataset.id = word.id;
+                button.textContent = `${word.id}) ${word.text}`;
+                button.onclick = () => selectWordOption(word.id);
+                container.appendChild(button);
+            });
+        }
+
+        function selectGapSprachbausteine2(gapId) {
+            // إلغاء تحديد جميع الفجوات
+            document.querySelectorAll('.gap').forEach(gap => {
+                gap.style.backgroundColor = '';
+            });
+            
+            // تحديد الفجوة الحالية
+            const gapElement = document.getElementById(`sb2-gap${gapId}`);
+            gapElement.style.backgroundColor = '#e7f0ff';
+            currentGapSprachbausteine2 = gapId;
+            
+            // تحديث معلومات السؤال الحالي
+            document.getElementById('current-question-info').textContent = `Lücke ${gapId} ausgewählt. Wählen Sie jetzt ein Wort aus der Liste.`;
+        }
+
+        function selectWordOption(wordId) {
+            if (!currentGapSprachbausteine2) {
+                alert("Bitte wählen Sie zuerst eine Lücke im Text aus.");
+                return;
+            }
+            
+            // إضافة الكلمة إلى الفجوة في النص
+            const gapElement = document.getElementById(`sb2-gap${currentGapSprachbausteine2}`);
+            const selectedWord = sprachbausteine2Words.find(w => w.id === wordId);
+            
+            gapElement.textContent = selectedWord.text;
+            gapElement.dataset.selected = wordId;
+            
+            // حفظ الإجابة
+            userAnswersSprachbausteine2[currentGapSprachbausteine2] = wordId;
+            
+            // إزالة الكلمة من القائمة المتاحة
+            const wordButton = document.querySelector(`.word-option-btn[data-id="${wordId}"]`);
+            wordButton.classList.add('used');
+            wordButton.disabled = true;
+            
+            // إزالة الكلمة من المصفوفة المتاحة
+            availableWordsSprachbausteine2 = availableWordsSprachbausteine2.filter(w => w.id !== wordId);
+            
+            // إلغاء تحديد الفجوة الحالية
+            gapElement.style.backgroundColor = '';
+            currentGapSprachbausteine2 = null;
+            
+            // تحديث معلومات السؤال الحالي
+            document.getElementById('current-question-info').textContent = `Lücke ${currentGapSprachbausteine2 || '--'} ausgewählt. Wählen Sie jetzt ein Wort aus der Liste.`;
+            
+            // التحقق من اكتمال جميع الإجابات
+            checkIfAllAnswersCompleted();
+        }
+
+        function checkIfAllAnswersCompleted() {
+            const answeredQuestions = Object.keys(userAnswersSprachbausteine2).length;
+            if (answeredQuestions === 10) {
+                document.getElementById('current-question-info').textContent = "Alle Lücken wurden ausgefüllt! Sie können jetzt den Test auswerten.";
+            }
+        }
+
+        function evaluateSprachbausteine2() {
+            const answeredQuestions = Object.keys(userAnswersSprachbausteine2).length;
+            if (answeredQuestions < 10) {
+                alert("Bitte beantworten Sie alle Lücken bevor Sie auswerten.");
+                return;
+            }
+            
+            let score = 0;
+            let feedbackHTML = '<h3>Auswertung:</h3>';
+            
+            // تحديث الفجوات في النص بالألوان
+            for (let i = 1; i <= 10; i++) {
+                const userAnswer = userAnswersSprachbausteine2[i];
+                const correctAnswer = correctAnswersSprachbausteine2[i];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                if (isCorrect) score += 1.5;
+                
+                const gapElement = document.getElementById(`sb2-gap${i}`);
+                gapElement.classList.remove('correct', 'incorrect');
+                
+                if (isCorrect) {
+                    gapElement.classList.add('correct');
+                } else {
+                    gapElement.classList.add('incorrect');
+                }
+                
+                const userWord = sprachbausteine2Words.find(w => w.id === userAnswer);
+                const correctWord = sprachbausteine2Words.find(w => w.id === correctAnswer);
+                
+                feedbackHTML += `
+                    <div class="feedback-item">
+                        <p><strong>Lücke ${i}:</strong></p>
+                        <p class="${isCorrect ? 'correct' : 'incorrect'}">
+                            Ihre Antwort: ${userAnswer}) ${userWord.text}
+                        </p>
+                        ${!isCorrect ? `<p class="correct">Richtige Antwort: ${correctAnswer}) ${correctWord.text}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('score-sprachbausteine2').textContent = score.toFixed(1);
+            document.getElementById('feedback-sprachbausteine2').innerHTML = feedbackHTML;
+            document.getElementById('evaluation-sprachbausteine2').classList.remove('hidden');
+        }
+
+        // ============ NAVIGATION ============
+        function goToPart2() {
+            document.getElementById('part1').classList.add('hidden');
+            document.getElementById('part2').classList.remove('hidden');
+            initializePart2();
+            window.scrollTo(0, 0);
+        }
+
+        function goToPart3() {
+            document.getElementById('part2').classList.add('hidden');
+            document.getElementById('part3').classList.remove('hidden');
+            initializePart3();
+            window.scrollTo(0, 0);
+        }
+
+        function goToSprachbausteine1() {
+            document.getElementById('part3').classList.add('hidden');
+            document.getElementById('sprachbausteine1').classList.remove('hidden');
+            initializeSprachbausteine1();
+            window.scrollTo(0, 0);
+        }
+
+        function goToSprachbausteine2() {
+            document.getElementById('sprachbausteine1').classList.add('hidden');
+            document.getElementById('sprachbausteine2').classList.remove('hidden');
+            initializeSprachbausteine2();
+            window.scrollTo(0, 0);
+        }
+
+        function backToPart1Test() {
+            document.getElementById('evaluation-part1').classList.add('hidden');
+            initializePart1();
+        }
+
+        function backToPart2Test() {
+            document.getElementById('evaluation-part2').classList.add('hidden');
+            initializePart2();
+        }
+
+        function backToPart3Test() {
+            document.getElementById('evaluation-part3').classList.add('hidden');
+            initializePart3();
+        }
+
+        function backToSprachbausteine1Test() {
+            document.getElementById('evaluation-sprachbausteine1').classList.add('hidden');
+            initializeSprachbausteine1();
+        }
+
+        function backToSprachbausteine2Test() {
+            document.getElementById('evaluation-sprachbausteine2').classList.add('hidden');
+            initializeSprachbausteine2();
+        }
+
+        function backToPart1() {
+            document.getElementById('part2').classList.add('hidden');
+            document.getElementById('part1').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function backToPart2() {
+            document.getElementById('part3').classList.add('hidden');
+            document.getElementById('part2').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function backToPart3() {
+            document.getElementById('sprachbausteine1').classList.add('hidden');
+            document.getElementById('part3').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function backToSprachbausteine1() {
+            document.getElementById('sprachbausteine2').classList.add('hidden');
+            document.getElementById('sprachbausteine1').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function backToMainMenu() {
+            document.getElementById('sprachbausteine2').classList.add('hidden');
+            document.getElementById('part1').classList.remove('hidden');
+            initializePart1();
+            window.scrollTo(0, 0);
+        }
+
+        // ============ EVENT LISTENERS ============
+        function setupEventListeners() {
+            // Teil 1
+            document.getElementById('next-text-btn').onclick = handleNextText;
+            document.getElementById('to-part2-btn').onclick = goToPart2;
+            document.getElementById('back-to-test1-btn').onclick = backToPart1Test;
+            
+            // Teil 2
+            document.getElementById('evaluate-part2-btn').onclick = evaluatePart2;
+            document.getElementById('to-part3-btn').onclick = goToPart3;
+            document.getElementById('back-to-part1-btn').onclick = backToPart1;
+            document.getElementById('back-to-test2-btn').onclick = backToPart2Test;
+            
+            // Teil 3
+            document.getElementById('evaluate-part3-btn').onclick = evaluatePart3;
+            document.getElementById('back-to-part2-btn').onclick = backToPart2;
+            document.getElementById('back-to-test3-btn').onclick = backToPart3Test;
+            document.getElementById('to-sprachbausteine1-btn').onclick = goToSprachbausteine1;
+            
+            // Sprachbausteine 1
+            document.getElementById('evaluate-sprachbausteine1-btn').onclick = evaluateSprachbausteine1;
+            document.getElementById('back-to-part3-btn').onclick = backToPart3;
+            document.getElementById('back-to-sprachbausteine1-test-btn').onclick = backToSprachbausteine1Test;
+            document.getElementById('to-sprachbausteine2-btn').onclick = goToSprachbausteine2;
+            
+            // Sprachbausteine 2
+            document.getElementById('evaluate-sprachbausteine2-btn').onclick = evaluateSprachbausteine2;
+            document.getElementById('back-to-sprachbausteine1-btn').onclick = backToSprachbausteine1;
+            document.getElementById('back-to-sprachbausteine2-test-btn').onclick = backToSprachbausteine2Test;
+            document.getElementById('to-main-menu-btn').onclick = backToMainMenu;
+        }
+
+        // بدء التطبيق
+        window.onload = initApp;
+        
+        // جعل الدوال متاحة عالمياً
+        window.selectGapSprachbausteine1 = selectGapSprachbausteine1;
+        window.selectGapSprachbausteine2 = selectGapSprachbausteine2;
+    </script>
+</body>
+</html>
